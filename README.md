@@ -58,13 +58,14 @@ Current diffusion models need an impractical number of tokens for high-resolutio
 | Method | Autoencoder | Tokens | Params (B) | Throughput (img/s) | FID ↓ | CLIP Score ↑ | GenEval ↑ |
 |--------|-------------|--------|------------|-------------------|-------|-------------|-----------|
 | PixArt-Σ | — | 64×64 | 0.6 | 0.40 | 6.15 | 28.26 | 0.54 |
-| SANA-1.5 | DC-AE (f32c32p1) | 32×32 | 4.8 | 0.26 | 5.99 | 29.23 | 0.80 |
+| SANA-1.5 | DC-AE (f32c32p1) | 32×32 | 4.8 | 0.26 | 5.99 | 29.23 | 0.81 |
 | FLUX-dev | FLUX-VAE (f8c16p2) | 64×64 | 12 | 0.04 | 10.15 | 27.47 | 0.67 |
+| SD3-medium | SD3-VAE (f8c16p2) | 64×64 | 2.0 | 0.28 | 11.92 | 27.83 | 0.62 |
 | SD3.5-medium | SD3-VAE (f8c16p2) | 64×64 | 2.5 | 0.25 | 10.31 | 29.74 | 0.63 |
 | SD3.5-medium† | SD3-VAE (f8c16p2) | 32×32 | 2.5 | 1.03 | 12.04 | 30.17 | 0.63 |
 | **Ours (SD3.5-M + DA-VAE)** | **DA-VAE (f16c32p2)** | **32×32** | **2.5** | **1.03** | **10.91** | **31.91** | **0.64** |
 
-<sub>FID and CLIP Score on MJHQ-30K (1024×1024). Throughput on one A100 GPU (BF16, batch=10). † denotes 512→1024 upsampling baseline.</sub>
+<sub>FID and CLIP scores are evaluated on MJHQ-30K (1024×1024). The first four rows are from <a href="https://arxiv.org/pdf/2501.18427v4#page=6">SANA-1.5, Table 1</a>. We measured the last three rows using SD3.5-Medium. All throughput values are for one A100 GPU with BF16 and a batch size of 10. † Bilinear upsampling from 512×512 to 1024×1024.</sub>
 
 ### ImageNet 512×512: Training Efficiency
 
